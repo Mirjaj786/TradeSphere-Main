@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
 import { useFlash } from "./Home";
 
 const APIBASE_URL =
   process.env.REACT_APP_BACKEND_LINK || "http://localhost:3002";
 
 const Summary = () => {
-  const navigate = useNavigate();
   const { showFlash } = useFlash();
 
   const [user, setUser] = useState(() => {
