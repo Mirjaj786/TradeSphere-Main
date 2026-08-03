@@ -76,7 +76,7 @@ const Menu = () => {
         // Silent fail for localStorage
       }
       const frontendUrl =
-        process.env.REACT_APP_FRONTEND_LINK || "http://localhost:3000";
+        process.env.REACT_APP_FRONTEND_LINK || "https://tradesphare.netlify.app";
       showFlash("success", "Logged out successfully");
       setTimeout(() => {
         window.location.href = `${frontendUrl}/signin`;

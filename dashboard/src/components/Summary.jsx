@@ -3,7 +3,7 @@ import axios from "axios";
 import { useFlash } from "./Home";
 
 const APIBASE_URL =
-  process.env.REACT_APP_BACKEND_LINK || "http://localhost:3002";
+  process.env.REACT_APP_BACKEND_LINK || "https://trade-sphere-main.vercel.app";
 
 const Summary = () => {
   const { showFlash } = useFlash();
@@ -99,7 +99,7 @@ const Summary = () => {
           className="btn btn-primary"
           onClick={() => {
             const frontendUrl =
-              process.env.REACT_APP_FRONTEND_LINK || "http://localhost:3000";
+              process.env.REACT_APP_FRONTEND_LINK || "https://tradesphare.netlify.app";
             window.location.href = `${frontendUrl}/signin`;
           }}
         >

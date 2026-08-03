@@ -79,7 +79,7 @@ const Funds = () => {
             <p>You don't have a commodity account</p>
             <a
               className="btn btn-blue"
-              href={`${process.env.REACT_APP_FRONTEND_LINK || "http://localhost:3000"}/signup`}
+              href={`${process.env.REACT_APP_FRONTEND_LINK || "https://tradesphare.netlify.app"}/signup`}
             >
               Open Account
             </a>
