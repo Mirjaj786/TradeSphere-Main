@@ -1,20 +1,27 @@
-import React, { useEffect, useState, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { Link } from "react-router-dom";
 import axios from "axios";
-import { Link, useLocation } from "react-router-dom";
 import { useFlash } from "./Home";
 
-const APIBASE_URL = process.env.REACT_APP_BACKEND_LINK;
-
+const APIBASE_URL =
+  process.env.REACT_APP_BACKEND_LINK || "https://trade-sphere-main.vercel.app";
 
 const Menu = () => {
+  const { showFlash } = useFlash();
+
   const [selectedMenu, setSelectedMenu] = useState(0);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
-  const [user, setUser] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { showFlash } = useFlash();
-  const location = useLocation();
+  const [user, setUser] = useState(() => {
+    try {
+      const stored = localStorage.getItem("user");
+      return stored ? JSON.parse(stored) : null;
+    } catch (e) {
+      return null;
+    }
+  });
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  // Use useMemo to prevent recreation on every render
   const menuItems = useMemo(
     () => [
       { label: "Dashboard", to: "/" },
@@ -22,40 +29,41 @@ const Menu = () => {
       { label: "Holdings", to: "/holdings" },
       { label: "Positions", to: "/positions" },
       { label: "Funds", to: "/funds" },
-      { label: "Wallet", to: "/wallet" },
       { label: "Apps", to: "/apps" },
     ],
     []
-  ); // Empty dependency array means this only gets created once
+  );
 
-  // Auto-select menu based on current route
-  useEffect(() => {
-    const currentIndex = menuItems.findIndex(
-      (item) => item.to === location.pathname
-    );
-    if (currentIndex !== -1) {
-      setSelectedMenu(currentIndex);
-    }
-  }, [location.pathname, menuItems]); // Now menuItems is stable between renders
-
-  const toggleProfileDropdown = useCallback(() => {
+  const toggleProfileDropdown = () => {
     setIsProfileDropdownOpen((prev) => !prev);
-  }, []);
+  };
 
-  const toggleMobileMenu = useCallback(() => {
+  const toggleMobileMenu = () => {
     setIsMobileMenuOpen((prev) => !prev);
-    setIsProfileDropdownOpen(false);
-  }, []);
+  };
 
   const fetchUser = useCallback(async () => {
     try {
-      const res = await axios.get(`${APIBASE_URL}/auth/me`, {
+      const { data } = await axios.get(`${APIBASE_URL}/auth/me`, {
         withCredentials: true,
       });
-      setUser(res.data.user);
+      if (data?.user) {
+        setUser(data.user);
+        try {
+          localStorage.setItem("user", JSON.stringify(data.user));
+        } catch (e) {
+          // Silent fail
+        }
+      } else {
+        setUser(null);
+        try {
+          localStorage.removeItem("user");
+        } catch (e) {
+          // Silent fail
+        }
+      }
     } catch (err) {
-      console.error("Error fetching user:", err);
-      setUser(null);
+      console.error("Failed to fetch user in Menu", err);
     }
   }, []);
 
@@ -64,6 +72,9 @@ const Menu = () => {
   }, [fetchUser]);
 
   const handleLogout = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+
     try {
       await axios.post(
         `${APIBASE_URL}/auth/logout`,
@@ -81,10 +92,11 @@ const Menu = () => {
       showFlash("success", "Logged out successfully");
       setTimeout(() => {
         window.location.href = `${frontendUrl}/signin`;
-      }, 1000);
+      }, 800);
     } catch (err) {
       console.error("Logout failed", err);
       showFlash("error", "Logout failed. Please try again.");
+      setIsLoggingOut(false);
     }
   };
 
@@ -146,8 +158,23 @@ const Menu = () => {
                 </div>
               </div>
               <div className="profile-card-footer">
-                <button className="logout-btn" onClick={handleLogout}>
-                  Logout
+                <button
+                  className="logout-btn"
+                  onClick={handleLogout}
+                  disabled={isLoggingOut}
+                >
+                  {isLoggingOut ? (
+                    <>
+                      <span
+                        className="spinner-border spinner-border-sm me-2"
+                        role="status"
+                        aria-hidden="true"
+                      ></span>
+                      Logging out...
+                    </>
+                  ) : (
+                    "Logout"
+                  )}
                 </button>
               </div>
             </div>

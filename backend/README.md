@@ -9,16 +9,17 @@
 
 ## 📌 Project Overview
 
-The **TradeSphere Backend** is an Express.js serverless RESTful API engine hosted on Vercel. It powers authentication, user sessions, stock order executions, portfolio holdings tracking, and trading position state management for the TradeSphere trading platform.
+The **TradeSphere Backend** is an Express.js serverless RESTful API engine hosted on Vercel. It powers user authentication, session security, stock order execution, simulated wallet balance & transaction ledger management, portfolio holdings tracking, and trading position state management for the TradeSphere platform.
 
 ---
 
 ## ✨ Features
 
-- 🔐 **Secure Authentication**: Express Session & Passport Local Mongoose with HTTP-only cookies.
-- ⚡ **Vercel Serverless Function Ready**: Configured with `vercel.json` and cached connection pooling to reuse Mongoose database connections across serverless cold starts.
+- 🔐 **Secure Authentication**: Express Session & Passport Local Mongoose with HTTP-only cookies and bcrypt hashing.
+- 💰 **Simulated Wallet Engine**: Ledger management with deposit (`/wallet/add`), withdrawal (`/wallet/withdraw`), and auto balance checking.
+- 📈 **BUY & SELL Order Integration**: Automatically checks balance sufficiency for BUY orders, deducts total order cost (`qty * price`), and credits proceeds for SELL orders.
+- ⚡ **Vercel Serverless Function Ready**: Configured with `vercel.json` and cached connection pooling to reuse Mongoose database connections across cold starts.
 - 🌐 **Dynamic CORS Control**: Allows credentialed cross-origin requests from production Netlify clients (`https://tradesphare.netlify.app` and `https://tradedashbd.netlify.app`).
-- 🛡️ **Data Validation & Sanitization**: Strict input validation and sanitization for user registration, signin, and order execution.
 
 ---
 
@@ -36,10 +37,11 @@ The **TradeSphere Backend** is an Express.js serverless RESTful API engine hoste
 
 ```text
 backend/
-├── controllers/          # Business logic handlers
-├── model/                # Mongoose models (User, Orders, Holdings, Positions)
+├── controllers/          # Business logic handlers (User & Wallet controllers)
+├── model/                # Mongoose models (User, Wallet, Orders, Holdings, Positions)
 ├── Router/               # API Express routers
 │   ├── user.js           # Auth endpoints (/register, /login, /logout, /me)
+│   ├── wallet.js         # Wallet endpoints (/wallet, /wallet/add, /wallet/withdraw)
 │   ├── holding.js        # Portfolio holdings endpoints (/allholdings)
 │   ├── position.js       # Trading positions endpoints (/allpositions)
 │   └── order.js          # Order management endpoints (/orders, /orders/newOrder)
@@ -60,10 +62,13 @@ backend/
 | `POST` | `/auth/login` | Authenticate user & establish session | No |
 | `POST` | `/auth/logout` | Terminate session & clear cookies | Yes |
 | `GET` | `/auth/me` | Fetch authenticated user profile | Yes |
+| `GET` | `/wallet` | Retrieve current wallet balance & transaction ledger | Yes |
+| `POST` | `/wallet/add` | Deposit funds into wallet ledger | Yes |
+| `POST` | `/wallet/withdraw` | Withdraw funds from wallet ledger | Yes |
 | `GET` | `/allholdings` | Retrieve portfolio stock holdings | Yes |
 | `GET` | `/allpositions` | Retrieve open trading positions | Yes |
 | `GET` | `/orders` | Fetch user order history | Yes |
-| `POST` | `/orders/newOrder` | Submit a new stock Buy/Sell order | Yes |
+| `POST` | `/orders/newOrder` | Submit a new stock Buy/Sell order with wallet sync | Yes |
 
 ---
 

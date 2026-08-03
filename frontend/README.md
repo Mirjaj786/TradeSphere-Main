@@ -8,17 +8,18 @@
 
 ## 📌 Project Overview
 
-The **TradeSphere Frontend** is a marketing landing page and user authentication web application inspired by Zerodha. It provides user onboarding, interactive product showcases, pricing calculators, support resources, and user authentication.
+The **TradeSphere Frontend** is a marketing landing page and user onboarding web application inspired by Zerodha. It provides marketing landing pages, interactive product showcases, pricing calculators, support ticketing resources, user registration, signin forms, and conditional navigation.
 
 ---
 
 ## ✨ Features
 
-- 🎨 **Zerodha-Inspired Design**: Modern UI components with responsive CSS and Bootstrap 5 layout.
-- 🔒 **User Onboarding & Auth**: Client-side validation for email formats and password requirements with real-time feedback.
-- ⚡ **Auto-Navigation to Dashboard**: Successful signins immediately navigate users to the live Trading Dashboard (`https://tradedashbd.netlify.app`).
-- 🔔 **Contextual Flash Messaging**: Universal `<Flash />` component that synchronizes notifications across page redirects using `localStorage`.
-- 🌐 **Netlify SPA Ready**: Configured with `public/_redirects` (`/* /index.html 200`) and `netlify.toml` for seamless single-page application routing.
+- 🎨 **Zerodha-Inspired UI**: Clean marketing components layout built with Bootstrap 5 and custom CSS.
+- 🔒 **User Authentication & Forms**: Client-side validation for email formats and password requirements with real-time feedback.
+- 🧭 **Conditional Navbar Navigation**: The **Dashboard** quick navigation link is dynamically displayed in the top navbar *only* when the user is logged in.
+- ⚡ **Auto-Navigation to Dashboard**: Successful signins automatically redirect users to the live Trading Dashboard (`https://tradedashbd.netlify.app`).
+- 🔔 **Contextual Flash Messaging**: Global `<Flash />` notification alert system synchronized across page redirects via `localStorage`.
+- 🌐 **Netlify SPA Configuration**: Configured with `public/_redirects` (`/* /index.html 200`) and `netlify.toml` for single-page routing.
 
 ---
 
@@ -26,7 +27,7 @@ The **TradeSphere Frontend** is a marketing landing page and user authentication
 
 - **Library**: React 18
 - **Routing**: React Router DOM v6
-- **Styling**: Vanilla CSS, Bootstrap 5, FontAwesome Icons
+- **Styling**: Custom CSS3, Bootstrap 5, FontAwesome Icons
 - **Deployment**: Netlify
 
 ---
@@ -45,7 +46,7 @@ frontend/
 │   │   ├── pricing/      # Pricing breakdown page
 │   │   ├── suport/       # Support ticket & help page
 │   │   ├── about/        # About Us page
-│   │   ├── NavBar.jsx    # Top navigation bar
+│   │   ├── NavBar.jsx    # Conditional top navigation bar
 │   │   └── footer.jsx    # Footer component
 │   ├── Flash.jsx         # Global flash notification component
 │   └── index.jsx         # App router setup
