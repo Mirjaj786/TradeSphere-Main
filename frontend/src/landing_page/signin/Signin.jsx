@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import Flash from "../../Flash";
 import "./Signin.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const APIBASE_URL = process.env.REACT_APP_BACKEND_LINK;
 
 export default function Signin() {
-  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     email: "",
