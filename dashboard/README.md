@@ -1,32 +1,13 @@
-# 📊 Zerodha Dashboard (React)
+# TradeSphere Dashboard 📊
 
-A **Zerodha-style stock trading dashboard** built with React.  
-This project mimics the look and feel of the Zerodha platform, focusing on a clean UI, stock tracking, and easy-to-use components.
+React stock trading and portfolio management dashboard inspired by Zerodha.
 
----
+## Features
+- Real-time stock WatchList and search
+- Stock Order Placement (Buy modal window)
+- Portfolio & Holdings tracking (Investment, Current Value, P&L calculations)
+- Chart.js analytics and position metrics
+- Automatic route protection guard for unauthenticated users
 
-## 🚀 Features
-- 📈 Stock market dashboard UI inspired by Zerodha  
-- 🔎 Search and filter stocks  
-- 🛒 Place **Buy / Sell** orders  
-- 💰 Portfolio & Holdings overview  
-- ⚡ Real-time updates using React states and API calls  
-- 🎨 Responsive design with Bootstrap / Tailwind  
-
----
-
-## 🛠️ Tech Stack
-- **React.js** (Frontend library)  
-- **Axios** (API requests)  
-- **Bootstrap / Tailwind** (UI styling)  
-- **Node.js + Express (Optional Backend)** if connected to live APIs  
-- **MongoDB (Optional)** for user data & transactions  
-
----
-
-## 📂 Project Setup
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/Mirjaj786/TradeSphere.git
-cd zerodha-dashboard
+## Deployment
+Deployed on Netlify: `https://tradedashbd.netlify.app`
