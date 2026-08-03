@@ -8,7 +8,7 @@ import Orders from "./Orders";
 import Positions from "./Positions";
 import Summary from "./Summary";
 import WatchList from "./WatchList";
-import Wallet from "./Wallet";
+import Wallet from "./Wallet/Wallet";
 import { GeneralContextProvider } from "./GeneralContext";
 
 const Dashboard = () => {

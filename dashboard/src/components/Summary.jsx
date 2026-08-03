@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import axios from "axios";
+import api from "../services/api";
+import { formatMoney } from "../utils/formatMoney";
 import { useFlash } from "./Home";
-
-const APIBASE_URL =
-  process.env.REACT_APP_BACKEND_LINK || "https://trade-sphere-main.vercel.app";
 
 const Summary = () => {
   const { showFlash } = useFlash();
@@ -31,10 +29,7 @@ const Summary = () => {
     try {
       setConnectionError(false);
 
-      const { data } = await axios.get(`${APIBASE_URL}/auth/me`, {
-        withCredentials: true,
-        timeout: 5000,
-      });
+      const { data } = await api.get("/auth/me", { timeout: 5000 });
 
       if (data?.user) {
         setUser(data.user);
@@ -42,9 +37,7 @@ const Summary = () => {
 
         // Fetch wallet balance
         try {
-          const walletRes = await axios.get(`${APIBASE_URL}/wallet`, {
-            withCredentials: true,
-          });
+          const walletRes = await api.get("/wallet");
           if (walletRes.data && typeof walletRes.data.balance === "number") {
             setWalletBalance(walletRes.data.balance);
           }
@@ -138,7 +131,7 @@ const Summary = () => {
 
         <div className="data">
           <div className="first">
-            <h3>₹{walletBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
+            <h3>₹{formatMoney(walletBalance)}</h3>
             <p>Margin available</p>
           </div>
 
