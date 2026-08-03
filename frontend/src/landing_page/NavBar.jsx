@@ -47,7 +47,15 @@ export default function NavBar() {
           </ul>
 
           
-          <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
+          <ul className="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+            <li className="nav-item">
+              <a
+                href={process.env.REACT_APP_DASHBOARD_LINK || "https://tradedashbd.netlify.app"}
+                className="nav-link text-success fw-semibold me-2"
+              >
+                Dashboard
+              </a>
+            </li>
             <li className="nav-item">
               <Link className="nav-link text-primary fw-semibold" to="/signup">
                 Signup

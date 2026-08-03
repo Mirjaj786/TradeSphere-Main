@@ -93,7 +93,9 @@ export default function Signin() {
         localStorage.setItem("flash_success", data.message);
       }
 
-      navigate("/");
+      const dashboardUrl =
+        process.env.REACT_APP_DASHBOARD_LINK || "https://tradedashbd.netlify.app";
+      window.location.href = dashboardUrl;
     } catch (error) {
       console.error("Login Error:", error);
 
