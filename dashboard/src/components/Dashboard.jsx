@@ -4,11 +4,11 @@ import { Route, Routes } from "react-router-dom";
 import Apps from "./Apps";
 import Funds from "./Funds";
 import Holdings from "./Holdings";
-
 import Orders from "./Orders";
 import Positions from "./Positions";
 import Summary from "./Summary";
 import WatchList from "./WatchList";
+import Wallet from "./Wallet";
 import { GeneralContextProvider } from "./GeneralContext";
 
 const Dashboard = () => {
@@ -24,6 +24,7 @@ const Dashboard = () => {
           <Route path="/holdings" element={<Holdings />} />
           <Route path="/positions" element={<Positions />} />
           <Route path="/funds" element={<Funds />} />
+          <Route path="/wallet" element={<Wallet />} />
           <Route path="/apps" element={<Apps />} />
         </Routes>
       </div>

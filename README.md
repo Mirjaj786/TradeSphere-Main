@@ -100,10 +100,13 @@ Built with **Express.js**, **Passport.js**, and **Mongoose**, the backend provid
 | `POST` | `/auth/login` | Authenticate user with Passport local strategy & session cookie | No |
 | `POST` | `/auth/logout` | Terminate session & clear session cookies | Yes |
 | `GET` | `/auth/me` | Retrieve currently authenticated user profile | Yes |
+| `GET` | `/wallet` | Fetch current user wallet balance & transaction history | Yes |
+| `POST` | `/wallet/add` | Deposit funds into wallet ledger | Yes |
+| `POST` | `/wallet/withdraw` | Withdraw funds from wallet ledger | Yes |
 | `GET` | `/allholdings` | Retrieve user portfolio holdings | Yes |
 | `GET` | `/allpositions` | Retrieve active trading positions | Yes |
 | `GET` | `/orders` | Fetch user order history | Yes |
-| `POST` | `/orders/newOrder` | Execute a new Buy/Sell order | Yes |
+| `POST` | `/orders/newOrder` | Execute a new Buy/Sell order with wallet ledger sync | Yes |
 
 ---
 
@@ -122,8 +125,9 @@ Built with **React 18**, **Axios**, and **Chart.js**, offering an interface for 
 
 #### Highlights:
 - **Route Guard Protection**: Unauthenticated visits to `https://tradedashbd.netlify.app` trigger an automated auth check via `/auth/me` and redirect unauthorized users to `https://tradesphare.netlify.app/signin`.
-- **Live Stock WatchList**: Interactive stock search, real-time prices, and one-click Buy modal triggers.
-- **Buy Order Execution Modal**: Custom order window to select stock quantity and target price.
+- **💰 Simulated Wallet & Funds Management**: Dedicated wallet card with instant Add/Withdraw fund modals, quick preset buttons (`+₹1,000`, `+₹5,000`, `+₹10,000`), button spinner loading states, double-click protection (`disabled={isSubmitting}`), and transaction history.
+- **📈 Stock Buy & Sell Order Engine**: Complete support for both BUY and SELL stock orders with real-time wallet deduction/credit and balance sufficiency checks.
+- **Live Stock WatchList**: Interactive stock search, real-time prices, and one-click Buy/Sell modal triggers.
 - **Portfolio Analytics**: Automated calculation of total investment value, current holdings value, overall P&L, and return percentages with Chart.js visualization.
 
 ---

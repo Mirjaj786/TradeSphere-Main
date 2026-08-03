@@ -22,6 +22,7 @@ const Menu = () => {
       { label: "Holdings", to: "/holdings" },
       { label: "Positions", to: "/positions" },
       { label: "Funds", to: "/funds" },
+      { label: "Wallet", to: "/wallet" },
       { label: "Apps", to: "/apps" },
     ],
     []

@@ -19,6 +19,7 @@ const Summary = () => {
 
   const [loading, setLoading] = useState(true);
   const [connectionError, setConnectionError] = useState(false);
+  const [walletBalance, setWalletBalance] = useState(0);
 
   const fetchingRef = useRef(false);
 
@@ -38,6 +39,18 @@ const Summary = () => {
       if (data?.user) {
         setUser(data.user);
         localStorage.setItem("user", JSON.stringify(data.user));
+
+        // Fetch wallet balance
+        try {
+          const walletRes = await axios.get(`${APIBASE_URL}/wallet`, {
+            withCredentials: true,
+          });
+          if (walletRes.data && typeof walletRes.data.balance === "number") {
+            setWalletBalance(walletRes.data.balance);
+          }
+        } catch (wErr) {
+          console.error("Failed to fetch wallet in Summary:", wErr);
+        }
       } else {
         setUser(null);
         localStorage.removeItem("user");
@@ -125,7 +138,7 @@ const Summary = () => {
 
         <div className="data">
           <div className="first">
-            <h3>3.74k</h3>
+            <h3>₹{walletBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h3>
             <p>Margin available</p>
           </div>
 

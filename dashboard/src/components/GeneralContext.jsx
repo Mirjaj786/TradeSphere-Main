@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState } from "react";
-
 import BuyActionWindow from "./BuyActionWindow";
 
 const GeneralContext = createContext();
@@ -7,7 +6,9 @@ const GeneralContext = createContext();
 export const useGeneralContext = () => {
   const context = useContext(GeneralContext);
   if (!context) {
-    throw new Error('useGeneralContext must be used within a GeneralContextProvider');
+    throw new Error(
+      "useGeneralContext must be used within a GeneralContextProvider"
+    );
   }
   return context;
 };
@@ -15,15 +16,18 @@ export const useGeneralContext = () => {
 export const GeneralContextProvider = (props) => {
   const [isBuyWindowOpen, setIsBuyWindowOpen] = useState(false);
   const [selectedStockUID, setSelectedStockUID] = useState("");
+  const [windowMode, setWindowMode] = useState("BUY");
 
-  const handleOpenBuyWindow = (uid) => {
+  const handleOpenBuyWindow = (uid, mode = "BUY") => {
     setIsBuyWindowOpen(true);
     setSelectedStockUID(uid);
+    setWindowMode(mode);
   };
 
   const handleCloseBuyWindow = () => {
     setIsBuyWindowOpen(false);
     setSelectedStockUID("");
+    setWindowMode("BUY");
   };
 
   return (
@@ -34,7 +38,9 @@ export const GeneralContextProvider = (props) => {
       }}
     >
       {props.children}
-      {isBuyWindowOpen && <BuyActionWindow uid={selectedStockUID} />}
+      {isBuyWindowOpen && (
+        <BuyActionWindow uid={selectedStockUID} initialMode={windowMode} />
+      )}
     </GeneralContext.Provider>
   );
 };

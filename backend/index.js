@@ -14,6 +14,7 @@ const userRoute = require("./Router/user.js");
 const holdingRoute = require("./Router/holding.js");
 const PositionRoute = require("./Router/position.js");
 const orderRoute = require("./Router/order.js");
+const walletRoute = require("./Router/wallet.js");
 
 const PORT = process.env.PORT || 3002;
 const MONGO_URI = process.env.MONGO_URL;
@@ -111,6 +112,7 @@ app.use("/auth/", userRoute);
 app.use("/allholdings", holdingRoute);
 app.use("/allpositions", PositionRoute);
 app.use("/orders", orderRoute);
+app.use("/wallet", walletRoute);
 
 // Root health check endpoint
 app.get("/", (req, res) => {
