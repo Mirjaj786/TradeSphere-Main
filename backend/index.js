@@ -37,7 +37,12 @@ const allowedOrigins = [
 
 const corsOptions = {
   origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
+    if (
+      !origin ||
+      allowedOrigins.includes(origin.replace(/\/$/, "")) ||
+      origin.endsWith(".netlify.app") ||
+      origin.endsWith(".vercel.app")
+    ) {
       callback(null, true);
     } else {
       callback(new Error("CORS policy violation: origin not allowed"));
@@ -52,6 +57,26 @@ app.use(cors(corsOptions));
 // Express JSON parser
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Serverless DB Connection Caching
+let isConnected = false;
+async function connectDB() {
+  if (isConnected && mongoose.connection.readyState === 1) {
+    return;
+  }
+  try {
+    await mongoose.connect(MONGO_URI);
+    isConnected = true;
+    console.log("MongoDB connected");
+  } catch (err) {
+    console.error("MongoDB connection error:", err);
+  }
+}
+
+app.use(async (req, res, next) => {
+  await connectDB();
+  next();
+});
 
 // Session store
 const store = MongoStore.create({
@@ -87,17 +112,22 @@ app.use("/allholdings", holdingRoute);
 app.use("/allpositions", PositionRoute);
 app.use("/orders", orderRoute);
 
+// Root health check endpoint
+app.get("/", (req, res) => {
+  res.json({ status: "ok", message: "TradeSphere Backend API is running" });
+});
+
 // Error handler
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: err.message || "Internal Server Error" });
 });
 
-// Connect DB and start server
-mongoose
-  .connect(MONGO_URI)
-  .then(() => {
-    console.log(" MongoDB connected");
-    app.listen(PORT, () => console.log(` Server running on port ${PORT}`));
-  })
-  .catch((err) => console.error(" MongoDB connection error:", err));
+// Connect DB and start server locally
+if (require.main === module || !process.env.VERCEL) {
+  connectDB().then(() => {
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  });
+}
+
+module.exports = app;
