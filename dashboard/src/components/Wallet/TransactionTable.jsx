@@ -3,12 +3,12 @@ import { formatMoney } from "../../utils/formatMoney";
 
 const TransactionTable = ({ transactions }) => {
   return (
-    <div className="card border-0 shadow-sm wallet-table-card">
+    <div className="card border-0 shadow-sm wallet-table-card w-100">
       <div className="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center border-bottom">
         <div>
-          <h5 className="mb-0 fw-bold text-dark" style={{ fontSize: "1.1rem" }}>
+          <h2 className="h5 mb-0 fw-bold text-dark">
             Recent Transactions
-          </h5>
+          </h2>
           <small className="text-muted">
             History of deposits, withdrawals, and stock trades
           </small>
@@ -18,7 +18,7 @@ const TransactionTable = ({ transactions }) => {
         </span>
       </div>
 
-      <div className="card-body p-0">
+      <div className="card-body p-0 w-100">
         {!transactions || transactions.length === 0 ? (
           <div className="text-center p-5 text-muted">
             <div style={{ fontSize: "2.5rem" }}>📜</div>
@@ -28,10 +28,10 @@ const TransactionTable = ({ transactions }) => {
             </small>
           </div>
         ) : (
-          <div className="table-responsive">
+          <div className="table-responsive w-100">
             <table
-              className="table table-hover align-middle mb-0"
-              style={{ minWidth: "550px" }}
+              className="table table-hover align-middle mb-0 w-100"
+              style={{ minWidth: "550px", width: "100%" }}
             >
               <thead
                 style={{

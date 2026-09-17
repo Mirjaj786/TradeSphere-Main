@@ -12,12 +12,33 @@
 }
 
 .wallet-balance-title {
-  font-size: 0.85rem;
-  letter-spacing: 1px;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  color: #ffffff !important;
+  opacity: 1 !important;
 }
 
 .wallet-balance-amount {
   font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+/* Unified Action Button Class */
+.btn-emerald {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.btn-emerald:hover,
+.btn-emerald:focus,
+.btn-emerald:active {
+  background-color: #059669 !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
 }
 
 /* Transaction Table Container */
@@ -25,6 +46,7 @@
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid #f1f5f9;
+  width: 100%;
 }
 
 .wallet-badge-deposit {
@@ -50,7 +72,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(15, 23, 42, 0.65);
+  background-color: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(4px);
   z-index: 9999;
   display: flex;
@@ -65,6 +87,30 @@
   animation: walletFadeIn 0.2s ease;
 }
 
+/* Accessible Close Button Styling */
+.wallet-modal-close-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #64748b;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.wallet-modal-close-btn:hover,
+.wallet-modal-close-btn:focus {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
 @keyframes walletFadeIn {
   from {
     opacity: 0;
@@ -75,3 +121,4 @@
     transform: scale(1);
   }
 }
+

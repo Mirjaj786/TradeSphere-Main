@@ -14,17 +14,26 @@ const WithdrawModal = ({ balance, onClose, onSubmit, isSubmitting }) => {
   };
 
   return (
-    <div className="wallet-modal-overlay">
+    <div
+      className="wallet-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="withdraw-funds-modal-title"
+    >
       <div className="modal-content bg-white p-4 rounded-4 shadow-lg border-0 wallet-modal-content">
         <div className="d-flex justify-content-between align-items-center mb-3">
-          <h5 className="mb-0 fw-bold text-dark">🏦 Withdraw Funds</h5>
+          <h2 id="withdraw-funds-modal-title" className="h5 mb-0 fw-bold text-dark">
+            🏦 Withdraw Funds
+          </h2>
           <button
             type="button"
-            className="btn-close"
+            className="wallet-modal-close-btn"
             onClick={onClose}
             disabled={isSubmitting}
-            aria-label="Close"
-          ></button>
+            aria-label="Close dialog"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
         </div>
         <form onSubmit={handleSubmit}>
           <div className="alert alert-light border py-2 mb-3 d-flex justify-content-between align-items-center">
@@ -33,7 +42,10 @@ const WithdrawModal = ({ balance, onClose, onSubmit, isSubmitting }) => {
           </div>
 
           <div className="mb-3">
-            <label className="form-label text-secondary small fw-semibold">
+            <label
+              htmlFor="withdraw-fund-amount"
+              className="form-label text-secondary small fw-semibold"
+            >
               Enter Amount (₹)
             </label>
             <div className="input-group input-group-lg">
@@ -41,6 +53,7 @@ const WithdrawModal = ({ balance, onClose, onSubmit, isSubmitting }) => {
                 ₹
               </span>
               <input
+                id="withdraw-fund-amount"
                 type="number"
                 className="form-control fw-semibold"
                 placeholder="e.g. 2000"
@@ -65,10 +78,14 @@ const WithdrawModal = ({ balance, onClose, onSubmit, isSubmitting }) => {
           </div>
 
           <div className="mb-4">
-            <label className="form-label text-secondary small fw-semibold">
+            <label
+              htmlFor="withdraw-fund-description"
+              className="form-label text-secondary small fw-semibold"
+            >
               Description (Optional)
             </label>
             <input
+              id="withdraw-fund-description"
               type="text"
               className="form-control"
               placeholder="e.g. Withdrawal to bank account"

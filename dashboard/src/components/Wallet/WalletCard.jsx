@@ -8,7 +8,8 @@ const WalletCard = ({ balance, onOpenAddModal, onOpenWithdrawModal, isSubmitting
         <div className="row align-items-center gy-3">
           <div className="col-12 col-md-7">
             <span
-              className="text-uppercase tracking-wider fw-bold text-light opacity-75 wallet-balance-title"
+              className="text-uppercase tracking-wider fw-semibold text-white d-block mb-1 wallet-balance-title"
+              style={{ fontSize: "0.95rem", letterSpacing: "0.5px" }}
             >
               💰 Total Available Funds
             </span>
@@ -21,15 +22,9 @@ const WalletCard = ({ balance, onOpenAddModal, onOpenWithdrawModal, isSubmitting
           </div>
           <div className="col-12 col-md-5 d-flex gap-2 justify-content-md-end flex-wrap">
             <button
-              className="btn btn-success flex-fill flex-md-grow-0 px-4 py-2-5 fw-bold shadow-sm"
+              className="btn btn-emerald flex-fill flex-md-grow-0 px-4 py-2-5 shadow-sm"
               onClick={onOpenAddModal}
               disabled={isSubmitting}
-              style={{
-                backgroundColor: "#10b981",
-                borderColor: "#10b981",
-                borderRadius: "8px",
-                fontSize: "0.95rem",
-              }}
             >
               + Add Funds
             </button>
